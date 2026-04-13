@@ -5,11 +5,13 @@ import CryptoJS from 'crypto-js';
 
 type UserState = {
     user: any;
+    role:any
     token: string | null;
     lastSignIn: string | null;
     setUser: (user: any) => void;
     setToken: (token: string) => void;
     setLastSignIn: (lastSignIn: string) => void;
+    setRole: (role: any) => void;
     logout: () => void;
 };
 
@@ -27,8 +29,10 @@ export const useUserStore = create<UserState>()(
         (set) => ({
             user: null,
             token: null,
+            role: null,
             lastSignIn: null,
             setUser: (user: unknown) => set({ user }),
+            setRole: (role: any) => set({ role }),
             setToken: (token: string) => set({ token }),
             setLastSignIn: (lastSignIn: string) => set({ lastSignIn }),
             logout: () => {

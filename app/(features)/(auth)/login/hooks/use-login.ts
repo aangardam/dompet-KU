@@ -16,7 +16,7 @@ const schema = z.object({
 
 const useLogin = () => {
     const router = useRouter()
-    const { setUser, setToken, setLastSignIn } = useUserStore();
+    const { setUser, setToken, setLastSignIn, setRole } = useUserStore();
     const [isLoading, setIsLoading] = useState(false);
 
     const form = useForm<z.infer<typeof schema>>({
@@ -36,11 +36,12 @@ const useLogin = () => {
         
         try {
             const res = await login(email, password)
-            console.log(res.user.id)
+      
             if (res) {
                 setUser(res.user.id)
                 setToken(res.session.access_token)
                 setLastSignIn(`${res.user.last_sign_in_at}`)
+                setRole(res.role)
                 router.push('/')
             }
         } catch (error) {
